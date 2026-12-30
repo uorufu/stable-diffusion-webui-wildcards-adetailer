@@ -56,7 +56,6 @@ class WildcardsScript(scripts.Script):
 
     def process(self, p, lock_enabled, lock_seed, outer_sep, inner_sep, iter_sym, lock_method, lock_tiers):
         kind = self._classify(p)
-        print(f"{BColors.YELLOW}[*] Script pass type: {kind}{BColors.RESET}")
         config = {
             'outer_sep': outer_sep, 'inner_sep': inner_sep, 'iter_sym': iter_sym,
             'lock_enabled': lock_enabled, 'lock_seed': lock_seed,
@@ -143,8 +142,8 @@ class WildcardsScript(scripts.Script):
                 if new_prompt != prompt_list[j]:
                     changed = True
                 prompt_list[j] = new_prompt
-            if changed:
-                print(f"{BColors.YELLOW}[*] Wildcards resolved for seed: {current_seed}{BColors.RESET}")
+            #if changed:
+            #    print(f"{BColors.YELLOW}[*] Wildcards resolved for seed: {current_seed}{BColors.RESET}")
         if kind == 'batch':
             attrs = {"pos": "all_prompts", "neg": "all_negative_prompts",
                      "hr_pos": "all_hr_prompts", "hr_neg": "all_hr_negative_prompts"}
